@@ -5,7 +5,14 @@ import { Platform } from "react-native";
 
 const AndroidTabsLayout = () => {
   return (
-    <Tabs screenOptions={{ headerShown: false, animation: "fade" }}>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        animation: "fade",
+        tabBarActiveTintColor: "#208AEF",
+        tabBarInactiveTintColor: "black",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
