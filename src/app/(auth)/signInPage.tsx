@@ -2,6 +2,7 @@ import CustomBotton from "@/src/components/CustomBtn";
 import Logo from "@/src/components/CustomImg";
 import CustomInput from "@/src/components/CustomInput";
 import { SignInFileds, signInSchema } from "@/src/types";
+import { errorSignInHandler, navigateAfterAuth } from "@/src/utils/utils";
 import { useAuth, useSignIn } from "@clerk/expo";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Redirect, useRouter } from "expo-router";
@@ -25,11 +26,93 @@ const SignInPage = () => {
     resolver: zodResolver(signInSchema),
   });
 
-  if (isSignedIn) return <Redirect href={"/"} />;
+  if (isSignedIn) return <Redirect href={"/(protected)/(tabs)"} />;
 
-  // Form hooks
+  // Sign in press handler
+  const onSignInPress = async (data: SignInFileds) => {
+    if (isSignedIn) return;
+    console.info("Sign in button pressed");
 
-  // Signin Press
+    try {
+      const { error: errorSignIn } = await signIn.password({
+        password: data.password,
+        emailAddress: data.email,
+      });
+      if (errorSignIn) {
+        errorSignInHandler(errorSignIn, setError);
+        return;
+      }
+      switch (signIn.status) {
+        case "complete":
+          await signIn.finalize({
+            navigate: navigateAfterAuth,
+          });
+          break;
+
+        case "needs_second_factor":
+          await signIn.mfa.sendPhoneCode();
+          router.push({
+            pathname: "/verifyEmail",
+            params: {
+              email: data.email,
+              flow: "sign-in",
+            },
+          });
+          break;
+
+        case "needs_client_trust": {
+          const emailCodeFactor = signIn.supportedSecondFactors?.find(
+            (factor) => factor.strategy === "email_code",
+          );
+          if (!emailCodeFactor) {
+            console.warn(
+              "no email_code factor available for needs_client_trust",
+            );
+            break;
+          }
+          const { error: mfaError } = await signIn.mfa.sendEmailCode();
+          if (mfaError) {
+            if (mfaError.code === "factor_not_found") {
+              setError("email", {
+                type: "custom",
+                message: "this email not found try sign up",
+              });
+            } else if (mfaError.code === "rate_limit_exceeded") {
+              setError("email", {
+                type: "custom",
+                message: "too many attempts please try again later",
+              });
+            } else {
+              setError("email", { type: "custom", message: mfaError.message });
+            }
+            break;
+          }
+          router.push({
+            pathname: "/verifyEmail",
+            params: {
+              email: data.email,
+              flow: "sign-in",
+            },
+          });
+          break;
+        }
+
+        case "needs_first_factor":
+          console.warn("needs_first_factor");
+          break;
+
+        default:
+          console.error("unknown sign in status", signIn.status);
+          break;
+      }
+    } catch (err: any) {
+      console.error("Unexpected sign-in error:", err);
+      setError("email", {
+        type: "custom",
+        message: err?.message || "Sign in failed. Please try again.",
+      });
+    }
+  };
 
   const isPending = fetchStatus === "fetching";
 
@@ -74,12 +157,12 @@ const SignInPage = () => {
           <CustomBotton
             isPending={isPending}
             text="Sign In"
-            // onPress={handleSubmit((data) => onSignInPress(data))}
+            onPress={handleSubmit((data) => onSignInPress(data))}
           />
           <View className="flex-row justify-center mt-4">
             <Text className="text-gray-500">Don't have an account? </Text>
             <TouchableOpacity>
-              <Link href="/(auth)/singUpPage">
+              <Link href="/(auth)/singUpPage" asChild>
                 <Text className="text-[#0043d3] font-bold tracking-widest">
                   Sign Up
                 </Text>

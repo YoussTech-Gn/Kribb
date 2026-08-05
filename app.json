@@ -18,7 +18,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.yousstech.kribb"
+      "package": "com.yousstech.kribb",
+      "softwareKeyboardLayoutMode": "pan"
     },
     "web": {
       "output": "static",

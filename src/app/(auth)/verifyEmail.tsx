@@ -18,7 +18,7 @@ const VerifyEmail = () => {
   const { signUp, fetchStatus } = useSignUp();
   const { signIn, fetchStatus: SignStatus } = useSignIn();
   const router = useRouter();
-  const { control, handleSubmit } = useForm({
+  const { control, handleSubmit, setError } = useForm({
     resolver: zodResolver(VerifySchema),
   });
 
@@ -45,15 +45,48 @@ const VerifyEmail = () => {
       alert("I don't know where you came from");
       return;
     }
+    try {
+      const { error: errorVerfication } = await verify;
+      if (errorVerfication) {
+        switch (errorVerfication.code) {
+          case "form_param_format_invalid":
+            setError("code", {
+              type: "custom",
+              message: "Invalid code format",
+            });
+            break;
+          case "form_param_too_weak":
+            setError("code", {
+              type: "custom",
+              message: "Invalid code",
+            });
+            break;
+          case "form_code_expired":
+            setError("code", {
+              type: "custom",
+              message: "Code has expired",
+            });
+            break;
+          default:
+            setError("code", {
+              type: "custom",
+              message: errorVerfication.message || "Invalid code",
+            });
+            break;
+        }
+        return;
+      }
 
-    const { error: errorVerfication } = await verify;
-    if (errorVerfication) {
-      alert(`verification ${flow} Error: ${errorVerfication.message}`);
-      return;
+      await finalizeIfComplete(flow === "sign-up" ? signUp : signIn, flow);
+    } catch (e: any) {
+      console.error(`Unexpected ${flow} error:`, e);
+      setError("code", {
+        type: "custom",
+        message: e?.message || `${flow} failed. Please try again.`,
+      });
     }
-
-    await finalizeIfComplete(flow === "sign-up" ? signUp : signIn, flow);
   };
+
   const isPending = fetchStatus === "fetching" || SignStatus === "fetching";
 
   return (
