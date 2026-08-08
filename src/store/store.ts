@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
+import propertiesReducer from "./slices/properties/properties";
 import userReducer from "./slices/userSlice";
 
 export const store = configureStore({
   reducer: {
     user: userReducer,
+    properties: propertiesReducer,
   },
 });
 

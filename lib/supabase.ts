@@ -14,7 +14,7 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
  * for example, data that is public like product list, images, categories, etc.
  * it's doesn't use auth token for access, so it's safe to use for public data
  */
-export const pubClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 type AccessTokenFn = () => Promise<string | null>;
 

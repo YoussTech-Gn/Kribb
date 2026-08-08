@@ -1,9 +1,10 @@
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import "@/global.css";
+import { store } from "@/src/store/store";
 import { ClerkProvider } from "@clerk/expo";
 import { tokenCache } from "@clerk/expo/token-cache";
 import { Slot } from "expo-router";
-import { userSync } from "../hooks/useUserSync";
+import { Provider } from "react-redux";
 
 const key = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 if (!key) {
@@ -14,7 +15,9 @@ export default function RootLayout() {
   return (
     <ClerkProvider tokenCache={tokenCache} publishableKey={key as string}>
       <GluestackUIProvider mode="dark">
-        <Slot />
+        <Provider store={store}>
+          <Slot />
+        </Provider>
       </GluestackUIProvider>
     </ClerkProvider>
   );
