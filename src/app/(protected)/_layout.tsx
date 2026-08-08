@@ -1,8 +1,11 @@
+import { userSync } from "@/src/hooks/useUserSync";
 import { useAuth } from "@clerk/expo";
 import { Redirect, Slot } from "expo-router";
 
 const ProtectedLayout = () => {
   const { isSignedIn } = useAuth();
+
+  userSync();
 
   // If there's no user, redirect them to the login page.
   if (!isSignedIn) {
