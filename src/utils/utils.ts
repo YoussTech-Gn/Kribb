@@ -75,3 +75,25 @@ export const errorSignUPHandler = (errorSignUp: any, setError: any) => {
       break;
   }
 };
+
+/**
+ * دالة تنسيق العملة المعتمدة عالمياً
+ * @param value المبلغ العددي
+ * @param currency رمز العملة (مثلاً 'XOF' لـ F CFA أو 'INR' للروبية أو 'USD')
+ * @param locale الإعداد المحلي (مثلاً 'fr-SN' للسنغال أو 'en-US')
+ */
+export const formatPrice = (
+  value: number,
+  currency: string = "XOF",
+  locale: string = "fr-SN",
+): string => {
+  if (isNaN(value)) return "0";
+
+  // استخدام المحرك القياسي للجافاسكريبت للتنسيق المالي المدمج
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: currency,
+    notation: "compact", // يحول 1,000,000 تلقائياً إلى 1M أو 1 Mn حسب الدولة
+    maximumFractionDigits: 1,
+  }).format(value);
+};

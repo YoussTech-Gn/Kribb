@@ -1,11 +1,18 @@
 import { useNetInfoInstance } from "@react-native-community/netinfo";
-import { Text, View } from "react-native";
+import { useState } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
 import { useRealNetworkStatus } from "../hooks/useRealNetworkStatus";
 import { Button } from "./ui/button";
 // import { colors } from "../constants/colors";
 const NoInternet = () => {
   const isOnline = useRealNetworkStatus();
+  const [checkOnline, setTry] = useState(false);
   const { refresh } = useNetInfoInstance();
+  const handleNet = async () => {
+    setTry(true);
+    await refresh();
+    setTry(!checkOnline);
+  };
   if (isOnline === false) {
     return (
       <View
@@ -32,9 +39,13 @@ const NoInternet = () => {
           variant="destructive"
           size="lg"
           className="mt-3"
-          onPress={refresh}
+          onPress={handleNet}
         >
-          <Text className="text-white tracking-wide">Retry</Text>
+          {checkOnline ? (
+            <ActivityIndicator />
+          ) : (
+            <Text className="text-white tracking-wide">Retry</Text>
+          )}
         </Button>
       </View>
     );

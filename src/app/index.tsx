@@ -13,7 +13,7 @@ const RootIndex = () => {
   const router = useRouter();
 
   useEffect(() => {
-    console.log("NetInfo : > ", netInfo);
+    // console.log("NetInfo : > ", netInfo);
     if (!netInfo.details) return;
     if (!isLoaded) return;
     if (isSignedIn) {
