@@ -44,7 +44,7 @@ export default function RecommendCard({
 
   return (
     <TouchableOpacity
-      //   onPress={() => router.push(`/(/property/${property.id}`)}
+      onPress={() => router.push(`/(protected)/properties/${property.id}`)}
       activeOpacity={0.9}
       className="flex-row bg-white rounded-2xl overflow-hidden"
       style={{
