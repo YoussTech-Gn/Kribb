@@ -1,56 +1,99 @@
-# Welcome to your Expo app 👋
+# Kribb
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Kribb is an Expo-powered React Native real estate app built with Expo Router, Clerk authentication, Supabase backend, and modern mobile UI tooling.
 
-## Get started
+## Overview
 
-1. Install dependencies
+The app provides a native mobile experience for browsing, searching, and saving property listings. Users can sign in or sign up via Clerk, view featured and recommended homes, search with filters, save favorites, and see detailed property pages with image galleries, maps, and contact actions.
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+- Email/password authentication with Clerk
+- User profile screen with profile image updates
+- Property browsing with featured and recommended sections
+- Search screen with full-text search and filter controls
+- Saved properties list for quick access
+- Property detail view with image carousel, sold/featured status, and contact action
+- Supabase integration for public and authenticated data access
+- Offline/network awareness with custom loading and no-internet screens
+- Built with Expo Router, React Native, Redux Toolkit, Zustand, and Tailwind-style UI
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- Expo SDK 57
+- React Native 0.86
+- Expo Router
+- Clerk for auth
+- Supabase for backend data and authenticated queries
+- Redux Toolkit + Zustand for state management
+- React Hook Form + Zod for form validation
+- NativeWind / Tailwind CSS styling
+- Gluestack UI provider
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Requirements
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Node.js 18+ or compatible runtime
+- Yarn or npm
+- Expo CLI installed globally (`npm install -g expo-cli` or use `npx expo`)
+- A Clerk application with a publishable key
+- A Supabase project with a public URL and anon key
 
-## Get a fresh project
+## Environment Variables
 
-When you're ready, run:
+Create a `.env` file at the project root or configure these values in your Expo environment:
 
-```bash
-npm run reset-project
+```env
+EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+EXPO_PUBLIC_SUPABASE_URL=https://your-supabase-project-url.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> `lib/supabase.ts` and `src/app/_layout.tsx` depend on these values. The app will throw an error if they are missing.
 
-### Other setup steps
+## Getting Started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+cd d:\WorkSpace\Native\Kribb
+npm install
+```
 
-## Learn more
+Then run the Expo app:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+You can also launch directly on a device or emulator:
 
-## Join the community
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-Join our community of developers creating universal apps.
+## Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `src/app/` - Expo Router pages and route layout for auth and protected flows
+- `src/components/` - Reusable UI components like cards, headers, filters, and inputs
+- `src/hooks/` - Custom hooks for network status, saved properties, and user sync
+- `src/store/` - Redux Toolkit slices and Zustand filter store
+- `src/types/` - Type definitions and form schemas
+- `lib/` - Supabase client utilities and authenticated client wrapper
+
+## Notes
+
+- The app supports Clerk authentication flows including sign in, sign up, email verification, and secure session handling.
+- Public property data is fetched with Supabase, while user-specific actions like saved properties use an authenticated Supabase client.
+- The property detail page includes contact actions, delete/mark-as-sold controls for admin actions, and map embed support via OpenStreetMap.
+
+## Helpful Scripts
+
+- `npm run start` - Start Expo development server
+- `npm run android` - Open app on Android emulator/device
+- `npm run ios` - Open app on iOS simulator/device
+- `npm run web` - Run web version via Expo
+- `npm run lint` - Run Expo lint checks
+
+## Contact
+
+For support or questions, open an issue in the repository or contact the app maintainer.
