@@ -97,3 +97,5 @@ npm run web
 ## Contact
 
 For support or questions, open an issue in the repository or contact the app maintainer.
+
+Email: [mouhammed001@proton.me]
