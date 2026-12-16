@@ -32,11 +32,9 @@ The app provides a native mobile experience for browsing, searching, and saving 
 
 ## Requirements
 
-- Node.js 18+ or compatible runtime
-- Yarn or npm
-- Expo CLI installed globally (`npm install -g expo-cli` or use `npx expo`)
+- Node.js 22.13 or later and npm ([Expo SDK requirements](https://docs.expo.dev/versions/latest/))
 - A Clerk application with a publishable key
-- A Supabase project with a public URL and anon key
+- A Supabase project with its URL and a publishable key
 
 ## Environment Variables
 
@@ -45,7 +43,7 @@ Create a `.env` file at the project root or configure these values in your Expo 
 ```env
 EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 EXPO_PUBLIC_SUPABASE_URL=https://your-supabase-project-url.supabase.co
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 ```
 
 > `lib/supabase.ts` and `src/app/_layout.tsx` depend on these values. The app will throw an error if they are missing.
@@ -53,17 +51,18 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
 ## Getting Started
 
 ```bash
-cd d:\WorkSpace\Native\Kribb
-npm install
+git clone https://github.com/YoussTech-Gn/Kribb.git
+cd Kribb
+npm ci
 ```
 
-Then run the Expo app:
+After creating `.env`, start the Expo development server:
 
 ```bash
 npm run start
 ```
 
-You can also launch directly on a device or emulator:
+Use a development build for native modules. The scripts below open a target from the development server.
 
 ```bash
 npm run android
@@ -98,4 +97,4 @@ npm run web
 
 For support or questions, open an issue in the repository or contact the app maintainer.
 
-Email: [mouhammed001@proton.me]
+Email: [mouhammed001@proton.me](mailto:mouhammed001@proton.me)
